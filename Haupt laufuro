@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lafuro Rings</title>
+  <meta name="description" content="50–100 Ringe und Promise Ring Sets – Direktkauf über PayPal (auch Kreditkarte).">
+  <style>
+    :root{
+      --bg:#f7f7f7;
+      --card:#ffffff;
+      --accent:#111;
+      --muted:#666;
+      --radius:10px;
+      --gap:20px;
+      --container-width:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      margin:0;
+      background:var(--bg);
+      color:#111;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+    }
+    .container{
+      max-width:var(--container-width);
+      margin:0 auto;
+      padding:20px;
+    }
+    header.site-header{
+      background:var(--accent);
+      color:#fff;
+      padding:28px 0;
+      text-align:center;
+    }
+    header.site-header h1{margin:0;font-size:1.6rem}
+    header.site-header .lead{margin:6px 0 0;font-weight:500;color:#ddd}
+    h2{margin:16px 0 12px;font-size:1.25rem}
+    .products{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:var(--gap);
+    }
+    .product{
+      background:var(--card);
+      padding:14px;
+      border-radius:var(--radius);
+      box-shadow:0 6px 18px rgba(16,24,40,0.06);
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      min-height:260px;
+      transition:transform .15s ease, box-shadow .15s ease;
+    }
+    .product:focus-within,
+    .product:hover{
+      transform:translateY(-4px);
+      box-shadow:0 12px 30px rgba(16,24,40,0.10);
+    }
+    .product img{
+      width:100%;
+      height:150px;
+      object-fit:cover;
+      border-radius:8px;
+      display:block;
+      background:linear-gradient(90deg,#eee,#f7f7f7);
+    }
+    .product h3{font-size:1rem;margin:6px 0 4px}
+    .price{
+      color:var(--accent);
+      font-weight:700;
+      font-size:1rem;
+    }
+    .form-row{
+      margin-top:auto;
+      display:flex;
+      gap:8px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:10px 12px;
+      background:var(--accent);
+      color:#fff;
+      border-radius:8px;
+      text-decoration:none;
+      border:0;
+      font-size:0.95rem;
+      cursor:pointer;
+    }
+    .btn:focus{outline:3px solid rgba(17,17,17,0.12); outline-offset:2px}
+    .btn.secondary{
+      background:#f3f4f6;
+      color:#111;
+      border:1px solid #e5e7eb;
+    }
+    footer.site-footer{
+      margin-top:40px;
+      text-align:center;
+      padding:20px 0;
+      background:#222;
+      color:#fff;
+    }
+    .noscript-warning{
+      background:#fff3cd;
+      color:#664d03;
+      border:1px solid #ffeeba;
+      padding:12px;
+      border-radius:8px;
+      margin:16px 0;
+    }
+    @media (max-width:420px){
+      .product img{height:120px}
+      header.site-header h1{font-size:1.25rem}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="container">
+      <h1>Lafuro Rings</h1>
+      <p class="lead">50–100 Ringe und Promise Ring Sets – Direktkauf über PayPal (auch Kreditkarte)</p>
+    </div>
+  </header>
+
+  <main class="container" id="main" role="main">
+    <h2>Unsere Ringe</h2>
+
+    <div id="products" class="products" role="list" aria-live="polite">
+      <!-- Produktkarten werden dynamisch eingefügt -->
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <p>© 2025 Lafuro Rings – Alle Rechte vorbehalten</p>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="noscript-warning container" role="alert">
+      JavaScript ist deaktiviert. Produktliste und interaktive Funktionen sind nicht verfügbar.
+    </div>
+  </noscript>
+
+  <script>
+    // app (eingebettet) - generiert Produkte, rendert Karten, fügt JSON-LD ein
+    // Hinweis: Für Produktionszahlungen empfehle ich PayPal Smart Buttons + serverseitige Order-Validierung.
+
+    (function () {
+      const productsContainer = document.getElementById('products');
+
+      const currencyFormatter = new Intl.NumberFormat('de-DE', {
+        style: 'currency',
+        currency: 'EUR',
+        minimumFractionDigits: 2
+      });
+
+      const products = [];
+
+      // 50 zufällige Ringe generieren (Beispieldaten)
+      for (let i = 1; i <= 50; i++) {
+        const price = (Math.floor(Math.random() * 28) + 12); // 12–39
+        products.push({
+          id: `ring-${i}`,
+          name: `Ring ${i}`,
+          price: price,
+          img: `https://via.placeholder.com/800x600?text=Ring+${i}`,
+          paypalEmail: 'lbuchholz43@gmail.com',
+          availability: 'InStock',
+          description: `Schöner Ring Modell ${i}`
+        });
+      }
+
+      // 3 Promise Ring Sets hinzufügen
+      for (let i = 1; i <= 3; i++) {
+        const price = (Math.floor(Math.random() * 28) + 25); // 25–52
+        products.push({
+          id: `promise-${i}`,
+          name: `Promise Ring Set ${i}`,
+          price: price,
+          img: `https://via.placeholder.com/800x600?text=Promise+Set+${i}`,
+          paypalEmail: 'lbuchholz43@gmail.com',
+          availability: 'InStock',
+          description: `Promise Ring Set ${i} - Set aus zwei Ringen`
+        });
+      }
+
+      // Helper: create element
+      function el(tag, options = {}) {
+        const e = document.createElement(tag);
+        if (options.className) e.className = options.className;
+        if (options.attrs) {
+          for (const k in options.attrs) e.setAttribute(k, options.attrs[k]);
+        }
+        if (options.text) e.textContent = options.text;
+        return e;
+      }
+
+      // Render products
+      products.forEach(product => {
+        const card = el('article', { className: 'product', attrs: { role: 'listitem', 'aria-labelledby': `${product.id}-title` } });
+
+        const img = el('img', { attrs: { src: product.img, alt: product.name, loading: 'lazy', width: '800', height: '600' } });
+        card.appendChild(img);
+
+        const title = el('h3', { text: product.name, attrs: { id: `${product.id}-title` } });
+        card.appendChild(title);
+
+        const price = el('div', { className: 'price', text: currencyFormatter.format(product.price) });
+        card.appendChild(price);
+
+        // Fallback: klassisches PayPal-Formular (öffnet PayPal in neuem Tab).
+        // Produktion: ersetze durch PayPal JS SDK Smart Buttons (siehe Kommentar unten).
+        const form = el('form', { attrs: { action: 'https://www.paypal.com/cgi-bin/webscr', method: 'post', target: '_blank', 'aria-label': `Bezahlen: ${product.name}` } });
+
+        form.appendChild(Object.assign(el('input'), { type: 'hidden', name: 'cmd', value: '_xclick' }));
+        form.appendChild(Object.assign(el('input'), { type: 'hidden', name: 'business', value: product.paypalEmail }));
+        form.appendChild(Object.assign(el('input'), { type: 'hidden', name: 'item_name', value: product.name }));
+        form.appendChild(Object.assign(el('input'), { type: 'hidden', name: 'amount', value: product.price.toFixed(2) }));
+        form.appendChild(Object.assign(el('input'), { type: 'hidden', name: 'currency_code', value: 'EUR' }));
+        form.appendChild(Object.assign(el('input'), { type: 'hidden', name: 'no_shipping', value: '0' }));
+        form.appendChild(Object.assign(el('input'), { type: 'hidden', name: 'rm', value: '2' }));
+
+        const formRow = el('div', { className: 'form-row' });
+        const buy = el('input', { className: 'btn', attrs: { type: 'submit', value: 'Jetzt kaufen', 'aria-label': `Jetzt kaufen ${product.name}` } });
+        formRow.appendChild(buy);
+
+        const info = el('button', { className: 'btn secondary', text: 'Details', attrs: { type: 'button', 'aria-label': `Details zu ${product.name}` } });
+        info.addEventListener('click', () => {
+          // Einfaches, zugängliches Details-Overlay (Alert als Platzhalter)
+          // In einer echten Seite: Modal mit role="dialog" verwenden.
+          alert(product.name + "\n" + product.description + "\nPreis: " + currencyFormatter.format(product.price));
+        });
+        formRow.appendChild(info);
+
+        form.appendChild(formRow);
+        card.appendChild(form);
+
+        productsContainer.appendChild(card);
+      });
+
+      // JSON-LD (Schema.org) für alle Produkte einfügen
+      (function insertJsonLd() {
+        try {
+          const graph = products.map(p => ({
+            "@type": "Product",
+            "name": p.name,
+            "image": [p.img],
+            "description": p.description || p.name,
+            "sku": p.id,
+            "offers": {
+              "@type": "Offer",
+              "price": p.price.toFixed(2),
+              "priceCurrency": "EUR",
+              "availability": "https://schema.org/InStock",
+              "url": window.location.href
+            }
+          }));
+
+          const ld = {
+            "@context": "https://schema.org",
+            "@graph": graph
+          };
+
+          const script = document.createElement('script');
+          script.type = 'application/ld+json';
+          script.text = JSON.stringify(ld, null, 2);
+          document.head.appendChild(script);
+        } catch (err) {
+          console.warn('JSON-LD konnte nicht eingefügt werden', err);
+        }
+      })();
+
+      // Optional: kleine progressive enhancement-Hinweise
+      // Hinweis für Entwickler: Für Live-Checkout empfehle ich:
+      // 1) PayPal JS SDK Smart Buttons (Client-ID erforderlich) oder
+      // 2) serverseitiges Erstellen von Orders (sicherer), dann Redirect oder Smart Buttons.
+      //
+      // Beispiel (nur als Kommentar): <script src="https://www.paypal.com/sdk/js?client-id=YOUR_CLIENT_ID&currency=EUR"></script>
+      // und dann Smart Buttons per JS rendern, statt das _xclick-Formular.
+
+    })();
+  </script>
+</body>
+</html>
